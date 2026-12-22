@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansys Certificate Defense Handbook — Rahul Koyilada</title>
+<style>
+:root{
+  --bg:#f5f7fa; --card:#ffffff; --text:#16191f; --muted:#5b6572;
+  --line:#e2e7ee; --accent:#0b63c5; --soft:#eaf2fd; --warn:#b42318;
+  --code:#f0f3f8;
+}
+html.dark{
+  --bg:#0f1216; --card:#161b22; --text:#e6edf3; --muted:#9aa7b4;
+  --line:#252d36; --accent:#4d9bf5; --soft:#152437; --warn:#ff7b72;
+  --code:#1b222b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+.wrap{max-width:940px;margin:0 auto;padding:24px 20px 80px}
+header.hero{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:28px 26px; margin-bottom:18px;
+}
+header.hero h1{margin:0 0 6px; font-size:1.7rem; letter-spacing:-.02em}
+header.hero .sub{color:var(--muted); margin:0 0 14px}
+.meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.pill{
+  background:var(--soft); color:var(--accent); border-radius:999px;
+  padding:5px 12px; font-size:.82rem; font-weight:600;
+}
+.toolbar{
+  position:sticky; top:0; z-index:20; display:flex; gap:10px; flex-wrap:wrap;
+  align-items:center; background:var(--bg); padding:12px 0; margin-bottom:6px;
+  border-bottom:1px solid var(--line);
+}
+.toolbar input{
+  flex:1 1 220px; min-width:180px; padding:9px 12px; border-radius:10px;
+  border:1px solid var(--line); background:var(--card); color:var(--text);
+  font-size:.92rem;
+}
+button{
+  cursor:pointer; border:1px solid var(--line); background:var(--card);
+  color:var(--text); border-radius:10px; padding:9px 14px; font-size:.9rem;
+  font-weight:600;
+}
+button:hover{border-color:var(--accent); color:var(--accent)}
+nav.toc{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:16px 20px; margin:14px 0 20px;
+}
+nav.toc h2{margin:0 0 10px; font-size:.85rem; text-transform:uppercase;
+  letter-spacing:.08em; color:var(--muted)}
+nav.toc ol{margin:0; padding-left:20px}
+nav.toc li{margin:4px 0}
+nav.toc a{color:var(--accent); text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+section{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:24px 26px; margin-bottom:18px;
+}
+section h2{
+  margin:0 0 14px; font-size:1.35rem; letter-spacing:-.01em;
+  padding-bottom:10px; border-bottom:1px solid var(--line);
+}
+section h3{margin:26px 0 10px; font-size:1.08rem; color:var(--accent)}
+p{margin:10px 0}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:.93rem}
+th,td{border:1px solid var(--line); padding:9px 11px; vertical-align:top; text-align:left}
+th{background:var(--soft); font-weight:700}
+tbody tr:nth-child(even){background:color-mix(in srgb, var(--code) 55%, transparent)}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+.eq{
+  display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:var(--code); border-radius:10px; padding:12px 14px; margin:12px 0;
+  overflow-x:auto; font-size:.95rem;
+}
+.q{border-left:3px solid var(--accent); padding:2px 0 2px 14px; margin:18px 0}
+.q strong{display:block; margin-bottom:4px}
+.q p{margin:6px 0 0}
+.script{
+  border-left:3px solid var(--warn); background:var(--soft);
+  border-radius:0 10px 10px 0; padding:12px 16px; margin:14px 0; font-style:italic;
+}
+.donot,.doset{font-size:.95rem}
+.donot li{color:var(--warn)}
+label.hint{color:var(--muted); font-size:.85rem}
+footer.foot{color:var(--muted); text-align:center; font-size:.85rem; margin-top:30px}
+@media print{
+  :root{--bg:#fff;--card:#fff;--text:#000;--muted:#333;--line:#999;--accent:#000;
+        --soft:#f2f2f2;--code:#f2f2f2}
+  .toolbar,nav.toc,footer.foot{display:none !important}
+  body{font-size:11pt}
+  .wrap{max-width:100%;padding:0}
+  section{border:none; border-radius:0; padding:0; margin:0 0 18px; page-break-inside:auto}
+  section h2{page-break-after:avoid}
+  table,.q,.eq{page-break-inside:avoid}
+  a{color:#000; text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Ansys Certificate Defense Handbook</h1>
+  <p class="sub">Rapid technical recap for interviews — solid mechanics, fluid mechanics &amp; Ansys Fluent workflow</p>
+  <div class="meta">
+    <span class="pill">23 certificates</span>
+    <span class="pill">5 core themes</span>
+    <span class="pill">30 questions</span>
+    <span class="pill">20-minute review</span>
+  </div>
+</header>
+
+<div class="toolbar">
+  <input id="search" type="search" placeholder="Filter sections… e.g. deviatoric, y+, mesh" aria-label="Search">
+  <button id="printBtn" type="button">🖨 Print / Save PDF</button>
+  <button id="themeBtn" type="button">🌙 Dark</button>
+</div>
+
+<nav class="toc" aria-label="Table of contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#s0">The most important interview rule</a></li>
+    <li><a href="#s1">Certificate-to-concept map</a></li>
+    <li><a href="#s2">Core theory (solid + fluid)</a></li>
+    <li><a href="#s3">Fluent workflow (meshing, y+, convergence)</a></li>
+    <li><a href="#s4">Interview question bank (Easy / Medium / Hard)</a></li>
+    <li><a href="#s5">Interview traps to avoid</a></li>
+    <li><a href="#s6">One-sentence answer template</a></li>
+    <li><a href="#s7">20-minute review plan</a></li>
+    <li><a href="#s8">Final advice</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="s0">
+  <h2>0. The most important interview rule</h2>
+  <p>You do <strong>not</strong> need to remember every equation. You need to be able to say:</p>
+  <div class="script">“This course covered [topic]. The key physical idea is [one sentence]. In practice I would verify it using [assumption / mesh check / monitor / hand calculation].”</div>
+  <p>If you don’t remember a formula, do not bluff:</p>
+  <div class="script">“I covered that topic in the Ansys foundations track. I don’t remember the exact expression right now, but the principle is [conservation of mass / shear distortion / boundary-layer resolution]. I would verify it using monitor plots and a mesh convergence study.”</div>
+  <p>That sounds like an engineer, not someone who collected badges.</p>
+</section>
+
+<section id="s1">
+  <h2>1. Certificate-to-concept map</h2>
+
+  <h3>A. Solid mechanics and structural analysis</h3>
+  <table>
+    <thead><tr><th>Certificate / topic</th><th>What you must be able to explain</th><th>Likely question</th></tr></thead>
+    <tbody>
+      <tr><td>Stress and local equilibrium</td><td>Stress is force per area; it is a tensor, not a scalar. Local equilibrium means stress gradients balance body forces and acceleration.</td><td>“Why is stress a tensor?”</td></tr>
+      <tr><td>Strain in deformation analysis</td><td>Strain is relative deformation. Normal strain is change in length; shear strain is angular distortion.</td><td>“Difference between stress and strain?”</td></tr>
+      <tr><td>Linear elastic materials</td><td>Hooke’s law: stress proportional to strain below yield. For isotropic materials, E, ν and G are related.</td><td>“What is Poisson’s ratio?”</td></tr>
+      <tr><td>Volumetric and deviatoric behavior</td><td>Any stress state splits into volume-changing hydrostatic stress and shape-changing deviatoric stress. Ductile metals yield because of distortion.</td><td>“Why does Von Mises use deviatoric stress?”</td></tr>
+      <tr><td>Thermal / thermal stress</td><td>Temperature change causes thermal strain αΔT. Stress appears only when expansion or contraction is restrained.</td><td>“Does heating always create thermal stress?”</td></tr>
+      <tr><td>Foundations and stress analysis of structures</td><td>Static analysis needs geometry, material, loads, supports, mesh and checks.</td><td>“What are the basic inputs for a static analysis?”</td></tr>
+    </tbody>
+  </table>
+
+  <h3>B. Fluid mechanics</h3>
+  <table>
+    <thead><tr><th>Certificate / topic</th><th>What you must be able to explain</th><th>Likely question</th></tr></thead>
+    <tbody>
+      <tr><td>What are fluids?</td><td>A fluid deforms continuously under shear stress. Viscosity resists that deformation.</td><td>“Difference between a solid and a fluid?”</td></tr>
+      <tr><td>Fluid statics</td><td>No shear stress in a static fluid. Pressure is isotropic and acts normal to surfaces.</td><td>“Gauge vs absolute pressure?”</td></tr>
+      <tr><td>Fluid kinematics</td><td>Motion without forces: velocity field, streamlines, pathlines, streaklines, continuity.</td><td>“Streamline vs pathline?”</td></tr>
+      <tr><td>Governing equations of fluids</td><td>Conservation of mass, momentum and energy. Momentum for a Newtonian fluid gives Navier–Stokes.</td><td>“What do Navier–Stokes equations represent?”</td></tr>
+      <tr><td>Simple approximations of fluid flows</td><td>Bernoulli, Euler, potential flow and boundary-layer theory are valid only under specific assumptions.</td><td>“Assumptions of Bernoulli’s equation?”</td></tr>
+      <tr><td>Viscous laminar flows</td><td>Viscosity causes shear and boundary layers. Reynolds number determines the regime.</td><td>“What is Reynolds number?”</td></tr>
+      <tr><td>Dimensional analysis and similarity</td><td>Buckingham π theorem reduces variables to dimensionless groups; similarity allows scale models.</td><td>“What is dynamic similarity?”</td></tr>
+      <tr><td>Basics of fluid dynamics</td><td>Pressure, velocity, density, viscosity, continuity and momentum are the foundation of CFD.</td><td>“What is incompressible flow?”</td></tr>
+    </tbody>
+  </table>
+
+  <h3>C. Ansys Fluent and CFD workflow</h3>
+  <table>
+    <thead><tr><th>Certificate / topic</th><th>What you must be able to explain</th><th>Likely question</th></tr></thead>
+    <tbody>
+      <tr><td>Intro to Fluent / getting started with Fluent basics</td><td>Fluent solves conservation equations numerically on a mesh. Workflow: geometry → mesh → physics → solution → post-processing.</td><td>“What is the basic CFD workflow?”</td></tr>
+      <tr><td>Geometry prep for CFD</td><td>CAD shows solids; CFD needs the fluid domain. Simplify, extract the fluid volume, make it watertight.</td><td>“Why extract the fluid domain?”</td></tr>
+      <tr><td>Mesh generation — watertight workflow</td><td>Import geometry, local sizing, surface mesh, boundary-layer inflation, volume mesh.</td><td>“What is a watertight mesh?”</td></tr>
+      <tr><td>Physics setup in Fluent</td><td>Solver, materials, turbulence model, operating conditions, boundary conditions.</td><td>“What BCs for a pipe inlet and outlet?”</td></tr>
+      <tr><td>Solution setup in Fluent</td><td>Methods, controls, initialization, monitors, convergence criteria.</td><td>“How do you know a simulation converged?”</td></tr>
+      <tr><td>Customization in Fluent</td><td>Expressions, field functions or UDFs only when standard models are insufficient.</td><td>“When would you use a UDF?”</td></tr>
+      <tr><td>Post-processing in Fluent</td><td>Contours, vectors, pathlines, reports, monitor plots.</td><td>“What do you check after the solution?”</td></tr>
+      <tr><td>Best practices for CFD</td><td>Units, BCs, mesh quality, mesh independence, conservation, physical plausibility.</td><td>“How do you validate a CFD result?”</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s2">
+  <h2>2. Core theory you must be able to explain</h2>
+
+  <h3>2.1 Stress and equilibrium</h3>
+  <p>Stress is internal force per unit area:</p>
+  <div class="eq">σ = F / A</div>
+  <p>At a point, stress is a tensor with normal and shear components. In 3D there are 9 components. Rotational equilibrium:</p>
+  <div class="eq">τ_xy = τ_yx</div>
+  <p>So only 6 independent components remain. Local equilibrium is Newton’s second law on an infinitesimal element; in static conditions without body forces:</p>
+  <div class="eq">∇ · σ = 0</div>
+  <p>In words: stress gradients must balance.</p>
+
+  <h3>2.2 Strain and linear elasticity</h3>
+  <div class="eq">ε = ΔL / L₀
+σ = E ε
+ν = − ε_transverse / ε_axial
+G = E / [2(1 + ν)]
+K = E / [3(1 − 2ν)]</div>
+  <p>Most metals have ν ≈ 0.28–0.33. A value near 0.5 means nearly incompressible behaviour.</p>
+
+  <h3>2.3 Volumetric and deviatoric stress</h3>
+  <div class="eq">σ = σ_m I + s</div>
+  <ul>
+    <li><strong>σ_m I</strong> — hydrostatic / volumetric stress: changes volume, not shape.</li>
+    <li><strong>s</strong> — deviatoric stress: changes shape, not volume.</li>
+  </ul>
+  <p>Ductile metals do not yield under uniform hydrostatic pressure. They yield because of shear distortion. Von Mises stress is based on deviatoric stress:</p>
+  <div class="eq">σ_vm = √( (3/2) s : s )
+
+σ_vm = √( ½ [ (σ₁ − σ₂)² + (σ₂ − σ₃)² + (σ₃ − σ₁)² ] )</div>
+  <p>Yielding begins when σ_vm reaches the yield strength. This is one of the strongest answers you can give: it links continuum mechanics to FEA yield criteria.</p>
+
+  <h3>2.4 Thermal stress</h3>
+  <div class="eq">ε_th = α ΔT</div>
+  <p>If the material is free to expand, there is no thermal stress. Stress develops only when expansion or contraction is restrained.</p>
+
+  <h3>2.5 Fluid basics</h3>
+  <ul>
+    <li>A fluid deforms continuously under shear stress. Viscosity is its resistance to shear deformation.</li>
+    <li>No-slip condition: fluid velocity at a solid wall equals the wall velocity.</li>
+    <li>Static fluid: pressure is isotropic, acts normal to surfaces.</li>
+    <li>Gauge pressure is relative to atmospheric; absolute pressure includes it.</li>
+  </ul>
+
+  <h3>2.6 Fluid kinematics</h3>
+  <ul>
+    <li><strong>Pathline</strong> — trajectory of one particle over time.</li>
+    <li><strong>Streamline</strong> — curve tangent to the instantaneous velocity field.</li>
+    <li><strong>Streakline</strong> — line joining particles that passed through one injection point.</li>
+    <li>In steady flow, all three coincide.</li>
+  </ul>
+  <p>Continuity for incompressible flow:</p>
+  <div class="eq">∇ · u = 0</div>
+
+  <h3>2.7 Governing equations</h3>
+  <div class="eq">∂ρ/∂t + ∇ · (ρu) = 0
+
+ρ ( ∂u/∂t + u · ∇u ) = −∇p + μ ∇²u + ρg</div>
+  <ul>
+    <li>Left side: inertia and acceleration.</li>
+    <li>−∇p: pressure force.</li>
+    <li>μ∇²u: viscous force.</li>
+    <li>ρg: body force (gravity).</li>
+  </ul>
+
+  <h3>2.8 Bernoulli and approximations</h3>
+  <div class="eq">p + ½ρV² + ρgz = constant</div>
+  <p>Valid for steady, incompressible, inviscid flow with no shaft work, along a streamline.</p>
+  <ul>
+    <li>Euler: inviscid flow.</li>
+    <li>Bernoulli: steady, incompressible, frictionless.</li>
+    <li>Potential flow: irrotational, inviscid.</li>
+    <li>Boundary-layer theory: viscous effects confined near walls.</li>
+  </ul>
+
+  <h3>2.9 Reynolds number and laminar flow</h3>
+  <div class="eq">Re = ρVD / μ
+τ = μ du/dy</div>
+  <p>Re is the ratio of inertial to viscous forces. Low Re → viscous forces dominate → laminar. High Re → turbulence. For pipe flow, laminar typically below Re ≈ 2300. Laminar pipe flow has a parabolic velocity profile.</p>
+
+  <h3>2.10 Dimensional analysis</h3>
+  <p>Buckingham π theorem: n variables, m fundamental dimensions → n − m dimensionless groups.</p>
+  <ul>
+    <li>Reynolds: inertia / viscosity</li>
+    <li>Mach: velocity / speed of sound</li>
+    <li>Froude: inertia / gravity</li>
+    <li>Prandtl: momentum diffusivity / thermal diffusivity</li>
+  </ul>
+  <p>Similarity: geometric (same shape), kinematic (same velocity ratios), dynamic (same force ratios).</p>
+</section>
+
+<section id="s3">
+  <h2>3. Fluent workflow — what you must remember</h2>
+
+  <h3>3.1 Geometry preparation</h3>
+  <p>CAD usually represents the solid. CFD solves the <strong>fluid region</strong>. Extract the fluid domain, remove unnecessary details, close gaps, make it watertight, name inlet/outlet/wall/symmetry surfaces, check units and scale.</p>
+
+  <h3>3.2 Meshing</h3>
+  <p>A watertight mesh is a closed, manifold volume mesh with no leaks. Typical workflow: import geometry → local sizing → surface mesh → boundary-layer inflation → volume mesh → check quality.</p>
+  <table>
+    <thead><tr><th>Metric</th><th>Target</th></tr></thead>
+    <tbody>
+      <tr><td>Orthogonal quality</td><td>Above ~0.1, ideally above 0.15</td></tr>
+      <tr><td>Skewness</td><td>Below ~0.85; above 0.95 is dangerous</td></tr>
+      <tr><td>Aspect ratio</td><td>High values acceptable mainly in thin boundary-layer cells aligned with flow</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 What is y+?</h3>
+  <div class="eq">y⁺ = u_τ y / ν,    u_τ = √(τ_w / ρ)</div>
+  <p>y⁺ is the non-dimensional distance from the wall to the first mesh node.</p>
+  <ul>
+    <li>k–ω SST with resolved boundary layer: target y⁺ ≈ 1.</li>
+    <li>Wall-function models such as standard k–ε: target y⁺ roughly 30–300.</li>
+  </ul>
+  <p>Do not say “y+ must always be 1.” It depends on the turbulence model.</p>
+
+  <h3>3.4 Physics setup</h3>
+  <ul>
+    <li>Solver: pressure-based or density-based</li>
+    <li>Material: density, viscosity</li>
+    <li>Turbulence model: k–ε, k–ω SST, etc.</li>
+    <li>Boundary conditions: velocity inlet, pressure outlet, wall, symmetry</li>
+    <li>Operating conditions</li>
+  </ul>
+  <p>Simple pipe: inlet = velocity or mass-flow inlet; outlet = pressure outlet; walls = no-slip wall.</p>
+
+  <h3>3.5 Solution setup and convergence</h3>
+  <p>Set methods, controls, initialization, monitors (pressure drop, drag, lift, outlet temperature) and residual criteria.</p>
+  <p>Do <strong>not</strong> say “residuals below 10⁻³ means converged.” True convergence requires:</p>
+  <ol>
+    <li>Residuals have flattened.</li>
+    <li>Engineering monitors have stopped changing.</li>
+    <li>Mass and energy are conserved; flux imbalance small, ideally below ~0.1%.</li>
+  </ol>
+
+  <h3>3.6 Mesh independence study</h3>
+  <p>Run at least three meshes: coarse, medium, fine. If a key output changes by less than ~1–2% between medium and fine, the solution is reasonably mesh-independent.</p>
+
+  <h3>3.7 Post-processing</h3>
+  <ul>
+    <li>Contours: pressure, velocity, temperature, turbulence</li>
+    <li>Vectors: direction and recirculation</li>
+    <li>Pathlines: flow behaviour</li>
+    <li>Reports: mass flow, pressure drop, drag, lift</li>
+    <li>Monitor plots: convergence history</li>
+  </ul>
+  <p>Always check physical plausibility, not just colourful pictures.</p>
+</section>
+
+<section id="s4">
+  <h2>4. Interview question bank</h2>
+
+  <h3>🟢 Easy</h3>
+  <div class="q"><strong>1. What is stress?</strong><p>Internal force per unit area. A tensor with normal and shear components.</p></div>
+  <div class="q"><strong>2. What is strain?</strong><p>Relative deformation. Normal strain is change in length divided by original length.</p></div>
+  <div class="q"><strong>3. What is Hooke’s law?</strong><p>For linear elastic materials, stress is proportional to strain: σ = Eε.</p></div>
+  <div class="q"><strong>4. What is Poisson’s ratio?</strong><p>Negative ratio of transverse strain to axial strain.</p></div>
+  <div class="q"><strong>5. What is a fluid?</strong><p>A substance that deforms continuously under shear stress.</p></div>
+  <div class="q"><strong>6. What is viscosity?</strong><p>Resistance to shear deformation; relates shear stress to velocity gradient.</p></div>
+  <div class="q"><strong>7. What is the no-slip condition?</strong><p>Fluid at a solid wall has the same velocity as the wall.</p></div>
+  <div class="q"><strong>8. What is gauge pressure?</strong><p>Pressure measured relative to atmospheric pressure.</p></div>
+  <div class="q"><strong>9. What is steady flow?</strong><p>Flow properties at a point do not change with time.</p></div>
+  <div class="q"><strong>10. What is laminar flow?</strong><p>Orderly flow in smooth layers; viscous forces dominate.</p></div>
+  <div class="q"><strong>11. What is a fluid domain?</strong><p>The region occupied by fluid where CFD equations are solved.</p></div>
+  <div class="q"><strong>12. What is a boundary condition?</strong><p>A condition imposed on the domain boundary, e.g. velocity inlet or pressure outlet.</p></div>
+
+  <h3>🟡 Medium</h3>
+  <div class="q"><strong>13. Why is the stress tensor symmetric?</strong><p>Rotational equilibrium requires equal shear stresses on perpendicular planes: τ_xy = τ_yx.</p></div>
+  <div class="q"><strong>14. Difference between engineering and true strain?</strong><p>Engineering strain uses original length; true strain uses instantaneous length and is logarithmic.</p></div>
+  <div class="q"><strong>15. Plane stress vs plane strain?</strong><p>Plane stress assumes out-of-plane stress is zero. Plane strain assumes out-of-plane strain is zero.</p></div>
+  <div class="q"><strong>16. What is hydrostatic stress?</strong><p>Equal normal stress in all directions; changes volume, not shape.</p></div>
+  <div class="q"><strong>17. Why Von Mises instead of Tresca?</strong><p>Tresca uses maximum shear stress; Von Mises uses distortion energy. Von Mises matches ductile metal yielding better and is smoother numerically.</p></div>
+  <div class="q"><strong>18. What does continuity mean?</strong><p>Mass is conserved. For incompressible flow, velocity divergence is zero.</p></div>
+  <div class="q"><strong>19. Assumptions of Bernoulli?</strong><p>Steady, incompressible, inviscid, no shaft work, along a streamline.</p></div>
+  <div class="q"><strong>20. What is Reynolds number?</strong><p>Ratio of inertial to viscous forces: Re = ρVD/μ.</p></div>
+  <div class="q"><strong>21. What is y+?</strong><p>Non-dimensional wall distance of the first mesh node. For SST with resolved boundary layer, target ≈ 1.</p></div>
+  <div class="q"><strong>22. Mesh quality metrics?</strong><p>Orthogonal quality, skewness, aspect ratio, boundary-layer inflation and mesh independence.</p></div>
+  <div class="q"><strong>23. What is mesh independence?</strong><p>Refining the mesh until key results stop changing significantly.</p></div>
+  <div class="q"><strong>24. What is a wall function?</strong><p>A model approximating near-wall flow instead of resolving the viscous sublayer.</p></div>
+
+  <h3>🔴 Hard</h3>
+  <div class="q"><strong>25. Explain volumetric and deviatoric stress.</strong><p>Volumetric changes volume not shape. Deviatoric changes shape not volume. Ductile metals yield by shear distortion, so Von Mises is based on deviatoric stress.</p></div>
+  <div class="q"><strong>26. What do Navier–Stokes represent?</strong><p>Newton’s second law for a fluid element: inertia equals pressure force plus viscous force plus body force.</p></div>
+  <div class="q"><strong>27. Why are residuals not enough for convergence?</strong><p>Residuals can be low while an important result is still changing. Check monitors, mass and energy balance.</p></div>
+  <div class="q"><strong>28. How do you validate a CFD result?</strong><p>Check units, BCs, mesh independence, conservation, physical plausibility, and compare with hand calculations or experimental data.</p></div>
+  <div class="q"><strong>29. Discretization error vs model error?</strong><p>Discretization error comes from the mesh and numerical approximation. Model error comes from assumptions such as turbulence model or BCs.</p></div>
+  <div class="q"><strong>30. Why can a finer mesh still give a wrong answer?</strong><p>Because BCs, material properties or the turbulence model may be wrong. A fine mesh solves the wrong problem more accurately.</p></div>
+</section>
+
+<section id="s5">
+  <h2>5. Interview traps to avoid</h2>
+  <h3>Do not say</h3>
+  <ul class="donot">
+    <li>“Residuals below 10⁻³ means convergence.”</li>
+    <li>“Von Mises is maximum shear stress.” That is Tresca.</li>
+    <li>“Bernoulli always applies.”</li>
+    <li>“y+ must always be 1.”</li>
+    <li>“A finer mesh always gives the right answer.”</li>
+    <li>“CFD is exact.”</li>
+    <li>“Pressure and stress are the same thing.”</li>
+    <li>“I mastered CFD from certificates.”</li>
+  </ul>
+  <h3>Say instead</h3>
+  <ul class="doset">
+    <li>“Residuals are only one indicator; I also check monitors and conservation.”</li>
+    <li>“Von Mises is based on distortion energy.”</li>
+    <li>“Bernoulli has specific assumptions.”</li>
+    <li>“y+ depends on the turbulence model.”</li>
+    <li>“Mesh independence is required.”</li>
+    <li>“CFD is a numerical approximation and must be validated.”</li>
+  </ul>
+</section>
+
+<section id="s6">
+  <h2>6. One-sentence certificate answer template</h2>
+  <div class="script">“That course covered [topic]. The key physical idea is [one sentence]. In practice I would check [assumption, mesh quality, boundary condition, monitor plot or hand calculation].”</div>
+  <p>Example:</p>
+  <div class="script">“The volumetric and deviatoric behavior course covered stress decomposition. The key idea is that hydrostatic stress changes volume while deviatoric stress changes shape, and ductile metals yield because of distortion. In FEA I would use Von Mises stress and check whether the loading is predominantly shear or hydrostatic.”</div>
+  <p>That is enough to sound credible.</p>
+</section>
+
+<section id="s7">
+  <h2>7. 20-minute review plan</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Task</th></tr></thead>
+    <tbody>
+      <tr><td>0–5 min</td><td>Read the certificate-to-concept map</td></tr>
+      <tr><td>5–10 min</td><td>Read solid mechanics section</td></tr>
+      <tr><td>10–15 min</td><td>Read fluid mechanics section</td></tr>
+      <tr><td>15–20 min</td><td>Read Fluent workflow and interview traps</td></tr>
+    </tbody>
+  </table>
+  <p>Then answer five questions aloud without looking:</p>
+  <ol>
+    <li>Why is stress a tensor?</li>
+    <li>What is the difference between volumetric and deviatoric stress?</li>
+    <li>What is Reynolds number?</li>
+    <li>How do you know a CFD simulation is converged?</li>
+    <li>What is mesh independence?</li>
+  </ol>
+  <p>If you can answer those five, you are ready for most certificate-based questions.</p>
+</section>
+
+<section id="s8">
+  <h2>8. Final advice</h2>
+  <p>Your certificates are not the problem. Pretending you mastered everything would be.</p>
+  <p>You don’t need to defend 23 certificates one by one. You need to defend the <strong>five themes</strong>:</p>
+  <ol>
+    <li>Stress and equilibrium</li>
+    <li>Elasticity and deformation</li>
+    <li>Volumetric versus deviatoric behaviour</li>
+    <li>Fluid fundamentals</li>
+    <li>Fluent workflow and validation</li>
+  </ol>
+  <p>If an interviewer asks something you don’t remember, use the honest script in Section 0. That is far better than guessing.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  Ansys Certificate Defense Handbook · Rahul Koyilada · For personal interview preparation
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('themeBtn');
+  var saved = localStorage.getItem('handbook-theme');
+  if(saved === 'dark'){ document.documentElement.classList.add('dark'); btn.textContent = '☀ Light'; }
+  btn.addEventListener('click', function(){
+    var dark = document.documentElement.classList.toggle('dark');
+    btn.textContent = dark ? '☀ Light' : '🌙 Dark';
+    localStorage.setItem('handbook-theme', dark ? 'dark' : 'light');
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+  var search = document.getElementById('search');
+  search.addEventListener('input', function(){
+    var q = search.value.trim().toLowerCase();
+    var secs = document.querySelectorAll('main section');
+    for(var i=0;i<secs.length;i++){
+      var show = !q || secs[i].textContent.toLowerCase().indexOf(q) !== -1;
+      secs[i].style.display = show ? '' : 'none';
+    }
+  });
+})();
+</script>
+</body>
+</html>
